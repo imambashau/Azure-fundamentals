@@ -1,0 +1,6 @@
+{
+	"name": "integrationRuntimeCfolder",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}
