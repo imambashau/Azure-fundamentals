@@ -1,0 +1,290 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "ADF-imam"
+		},
+		"AtoSLinkservice_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AtoSLinkservice'"
+		},
+		"AzureDataLakeLinkedService_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeLinkedService'"
+		},
+		"HttpServer1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'HttpServer1'"
+		},
+		"MySqlLs_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'MySqlLs'"
+		},
+		"linkedservicedest_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'linkedservicedest'"
+		},
+		"AtoSLinkservice_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://azuredatalakesourceimam.dfs.core.windows.net/"
+		},
+		"AzureDataLakeLinkedService_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://azuredatalakesourceimam.dfs.core.windows.net/"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://azurekeyvalutdec.vault.azure.net/"
+		},
+		"AzureKeyVaultForOnprem_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://KVOnpremMysql.vault.azure.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "aure-sqlserver.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "azure-sql"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sql-admin"
+		},
+		"AzureSqlDatabasePass_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "aure-sqlserver.database.windows.net"
+		},
+		"AzureSqlDatabasePass_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "azure-sql"
+		},
+		"AzureSqlDatabasePass_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sql-admin"
+		},
+		"HttpServer1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://raw.githubusercontent.com/"
+		},
+		"HttpServer1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "imambashau"
+		},
+		"LSonpremMySQLWithKey_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "127.0.0.1"
+		},
+		"LSonpremMySQLWithKey_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "batch11_vcube"
+		},
+		"LSonpremMySQLWithKey_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "root"
+		},
+		"MySqlLs_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "127.0.0.1"
+		},
+		"MySqlLs_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "batch11_vcube"
+		},
+		"MySqlLs_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "root"
+		},
+		"linkedservicedest_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://azuredatalakesourceimam.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "ADF-imam_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"AtoSLinkservice_accountKey": {
+						"value": "[parameters('AtoSLinkservice_accountKey')]"
+					},
+					"AzureDataLakeLinkedService_accountKey": {
+						"value": "[parameters('AzureDataLakeLinkedService_accountKey')]"
+					},
+					"HttpServer1_password": {
+						"value": "[parameters('HttpServer1_password')]"
+					},
+					"linkedservicedest_accountKey": {
+						"value": "[parameters('linkedservicedest_accountKey')]"
+					},
+					"AtoSLinkservice_properties_typeProperties_url": {
+						"value": "[parameters('AtoSLinkservice_properties_typeProperties_url')]"
+					},
+					"AzureDataLakeLinkedService_properties_typeProperties_url": {
+						"value": "[parameters('AzureDataLakeLinkedService_properties_typeProperties_url')]"
+					},
+					"AzureKeyVault1_properties_typeProperties_baseUrl": {
+						"value": "[parameters('AzureKeyVault1_properties_typeProperties_baseUrl')]"
+					},
+					"AzureKeyVaultForOnprem_properties_typeProperties_baseUrl": {
+						"value": "[parameters('AzureKeyVaultForOnprem_properties_typeProperties_baseUrl')]"
+					},
+					"HttpServer1_properties_typeProperties_url": {
+						"value": "[parameters('HttpServer1_properties_typeProperties_url')]"
+					},
+					"HttpServer1_properties_typeProperties_userName": {
+						"value": "[parameters('HttpServer1_properties_typeProperties_userName')]"
+					},
+					"linkedservicedest_properties_typeProperties_url": {
+						"value": "[parameters('linkedservicedest_properties_typeProperties_url')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "ADF-imam_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"MySqlLs_password": {
+						"value": "[parameters('MySqlLs_password')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_server')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_database')]"
+					},
+					"AzureSqlDatabase1_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlDatabase1_properties_typeProperties_userName')]"
+					},
+					"AzureSqlDatabasePass_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlDatabasePass_properties_typeProperties_server')]"
+					},
+					"AzureSqlDatabasePass_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlDatabasePass_properties_typeProperties_database')]"
+					},
+					"AzureSqlDatabasePass_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlDatabasePass_properties_typeProperties_userName')]"
+					},
+					"LSonpremMySQLWithKey_properties_typeProperties_server": {
+						"value": "[parameters('LSonpremMySQLWithKey_properties_typeProperties_server')]"
+					},
+					"LSonpremMySQLWithKey_properties_typeProperties_database": {
+						"value": "[parameters('LSonpremMySQLWithKey_properties_typeProperties_database')]"
+					},
+					"LSonpremMySQLWithKey_properties_typeProperties_username": {
+						"value": "[parameters('LSonpremMySQLWithKey_properties_typeProperties_username')]"
+					},
+					"MySqlLs_properties_typeProperties_server": {
+						"value": "[parameters('MySqlLs_properties_typeProperties_server')]"
+					},
+					"MySqlLs_properties_typeProperties_database": {
+						"value": "[parameters('MySqlLs_properties_typeProperties_database')]"
+					},
+					"MySqlLs_properties_typeProperties_username": {
+						"value": "[parameters('MySqlLs_properties_typeProperties_username')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'ADF-imam_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "ADF-imam_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'ADF-imam_ArmTemplate_1')]"
+			]
+		},
+		{
+			"name": "ADF-imam_ArmTemplate_3",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_3.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'ADF-imam_ArmTemplate_2')]"
+			]
+		},
+		{
+			"name": "ADF-imam_ArmTemplate_4",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_4.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'ADF-imam_ArmTemplate_3')]"
+			]
+		}
+	]
+}

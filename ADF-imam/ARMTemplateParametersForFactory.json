@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ADF-imam"
+		},
+		"AtoSLinkservice_accountKey": {
+			"value": ""
+		},
+		"AzureDataLakeLinkedService_accountKey": {
+			"value": ""
+		},
+		"HttpServer1_password": {
+			"value": ""
+		},
+		"MySqlLs_password": {
+			"value": ""
+		},
+		"linkedservicedest_accountKey": {
+			"value": ""
+		},
+		"AtoSLinkservice_properties_typeProperties_url": {
+			"value": "https://azuredatalakesourceimam.dfs.core.windows.net/"
+		},
+		"AzureDataLakeLinkedService_properties_typeProperties_url": {
+			"value": "https://azuredatalakesourceimam.dfs.core.windows.net/"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://azurekeyvalutdec.vault.azure.net/"
+		},
+		"AzureKeyVaultForOnprem_properties_typeProperties_baseUrl": {
+			"value": "https://KVOnpremMysql.vault.azure.net/"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_server": {
+			"value": "aure-sqlserver.database.windows.net"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_database": {
+			"value": "azure-sql"
+		},
+		"AzureSqlDatabase1_properties_typeProperties_userName": {
+			"value": "sql-admin"
+		},
+		"AzureSqlDatabasePass_properties_typeProperties_server": {
+			"value": "aure-sqlserver.database.windows.net"
+		},
+		"AzureSqlDatabasePass_properties_typeProperties_database": {
+			"value": "azure-sql"
+		},
+		"AzureSqlDatabasePass_properties_typeProperties_userName": {
+			"value": "sql-admin"
+		},
+		"HttpServer1_properties_typeProperties_url": {
+			"value": "https://raw.githubusercontent.com/"
+		},
+		"HttpServer1_properties_typeProperties_userName": {
+			"value": "imambashau"
+		},
+		"LSonpremMySQLWithKey_properties_typeProperties_server": {
+			"value": "127.0.0.1"
+		},
+		"LSonpremMySQLWithKey_properties_typeProperties_database": {
+			"value": "batch11_vcube"
+		},
+		"LSonpremMySQLWithKey_properties_typeProperties_username": {
+			"value": "root"
+		},
+		"MySqlLs_properties_typeProperties_server": {
+			"value": "127.0.0.1"
+		},
+		"MySqlLs_properties_typeProperties_database": {
+			"value": "batch11_vcube"
+		},
+		"MySqlLs_properties_typeProperties_username": {
+			"value": "root"
+		},
+		"linkedservicedest_properties_typeProperties_url": {
+			"value": "https://azuredatalakesourceimam.dfs.core.windows.net/"
+		}
+	}
+}
