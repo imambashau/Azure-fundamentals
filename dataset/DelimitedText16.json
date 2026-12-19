@@ -2,7 +2,7 @@
 	"name": "DelimitedText16",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "FileServer1",
+			"referenceName": "FileServer2",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
@@ -15,10 +15,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "FileServerLocation",
-				"fileName": {
-					"value": "@dataset().p_name",
-					"type": "Expression"
-				}
+				"fileName": "DimAirline.csv"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
