@@ -1,0 +1,27 @@
+{
+	"name": "Json10",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeLinkedService",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "watermark.json",
+				"folderPath": "bronze/monitor/Lastload",
+				"fileSystem": "adf-project"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"LastLoad": {
+					"type": "string"
+				}
+			}
+		}
+	}
+}
