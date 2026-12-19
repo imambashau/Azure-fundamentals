@@ -1,0 +1,41 @@
+{
+	"name": "DelimitedText19",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeLinkedService",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "DimFlight.csv",
+				"folderPath": "bronze/onprem2",
+				"fileSystem": "adf-project"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "{\"flight_id\":\"101\"",
+				"type": "String"
+			},
+			{
+				"name": "\"flight_number\":\"UA234\"",
+				"type": "String"
+			},
+			{
+				"name": "\"departure_time\":\"08:30\"",
+				"type": "String"
+			},
+			{
+				"name": "\"arrival_time\":\"11:45\"}",
+				"type": "String"
+			}
+		]
+	}
+}

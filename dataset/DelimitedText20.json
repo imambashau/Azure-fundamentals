@@ -1,0 +1,45 @@
+{
+	"name": "DelimitedText20",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureDataLakeLinkedService",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "DimPassenger.csv",
+				"folderPath": "bronze/onprem2",
+				"fileSystem": "adf-project"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "{\"passenger_id\":\"1\"",
+				"type": "String"
+			},
+			{
+				"name": "\"full_name\":\"John Doe\"",
+				"type": "String"
+			},
+			{
+				"name": "\"gender\":\"M\"",
+				"type": "String"
+			},
+			{
+				"name": "\"age\":\"32\"",
+				"type": "String"
+			},
+			{
+				"name": "\"country\":\"USA\"}",
+				"type": "String"
+			}
+		]
+	}
+}
