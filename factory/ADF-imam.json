@@ -1,0 +1,16 @@
+{
+	"name": "ADF-imam",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "244f5c8e-3043-432a-abf3-879f2b1a8f12",
+		"tenantId": "41310e3b-cabc-4e80-be03-e013d72e6c45"
+	}
+}

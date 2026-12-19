@@ -1,0 +1,16 @@
+{
+	"name": "MySqlTableOnprem",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "MySqlLs",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "MySqlTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "`employees`"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

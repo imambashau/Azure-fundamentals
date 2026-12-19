@@ -1,0 +1,6 @@
+{
+	"name": "integrationRuntime-mysqlonprem",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"name": "MySqlTable3",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LSonpremMySQLWithKey",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"t_schema": {
+				"type": "string"
+			},
+			"t_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "MySqlTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": {
+				"value": "@dataset().t_name",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
